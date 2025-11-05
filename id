@@ -1,0 +1,31 @@
+// main.cpp
+#include <QApplication>
+#include "MainWindow.h"
+
+int main(int argc, char *argv[]) {
+    QApplication app(argc, argv);
+    MainWindow window;
+    window.show();
+    return app.exec();
+}
+// MainWindow.h
+#include <QMainWindow>
+
+class MainWindow : public QMainWindow {
+    Q_OBJECT
+public:
+    MainWindow(QWidget *parent = nullptr);
+};
+// MainWindow.cpp
+#include "MainWindow.h"
+#include <QMediaPlayer>
+#include <QVideoWidget>
+
+MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
+    auto *player = new QMediaPlayer(this);
+    auto *videoWidget = new QVideoWidget(this);
+    player->setVideoOutput(videoWidget);
+    setCentralWidget(videoWidget);
+    player->setMedia(QUrl::fromLocalFile("/path/to/video.mp4"));
+    player->play();
+}
